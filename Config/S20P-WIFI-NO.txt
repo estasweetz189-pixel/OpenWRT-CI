@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 仅供 Super Gateway S20P（无 WIFI）使用
+
+#设备平台
+CONFIG_TARGET_mediatek=y
+CONFIG_TARGET_mediatek_filogic=y
+
+#设备列表：只编译 S20P，其他设备一律不编
+CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_supergateway_s20p=y
+
+#WIFI驱动：无 WIFI 版本，剔除全部无线驱动
+CONFIG_TARGET_DEVICE_PACKAGES_mediatek_filogic_DEVICE_supergateway_s20p="-kmod-mt76 -kmod-mt76-connac -kmod-mt76-core -kmod-mt7915e -kmod-mt7915-firmware -kmod-mt7916-firmware -kmod-mt7986-firmware -mt7986-wo-firmware"
+
+#内核调整
+CONFIG_PACKAGE_kmod-cryptodev=y
+CONFIG_PACKAGE_kmod-tls=y
+CONFIG_PACKAGE_kmod-oaf=y

@@ -289,25 +289,32 @@ jobs:
           tag_name: ${{env.WRT_CONFIG}}-${{env.WRT_INFO}}-${{env.WRT_BRANCH}}-${{env.WRT_DATE}}
           files: ./wrt/upload/*.*
           body: |
-            这是个平台固件包，内含多个设备！
-            请注意选择你需要的设备固件！
-            不要问，刷就完事了！
+            ## Super Gateway S20P 专用固件（无 WIFI）
 
-            全系带开源硬件加速，别问了！
+            本固件只针对 **Super Gateway S20P** 编译，其他机型请勿刷入。
 
+            ### 与上游默认构建的差异
+            - **只编译一个机型**：`supergateway_s20p`，产物文件名含 `mediatek-filogic-supergateway_s20p` 与 `WIFI-NO`
+            - **无 WIFI**：剔除全部 mt76 / mt7915 / mt7916 / mt7986 无线驱动与固件，设备没有无线功能
+            - **默认主题 Maofan**：集成 [luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan)，并已设为默认主题
+            - **精简插件**：移除 NAS（samba4）、管控（AxonHub / Gecoos AC / WOL Ultra）、NATMap、UPnP
+            - **服务菜单只保留 HomeProxy**
+            - **默认地址 `http://192.168.5.1`**，LAN 口 DHCP 已开启，刷机后网线直连即可进后台
+            - 默认主机名 `S20P`，默认语言中文
+
+            ### 刷机提示
+            1. 电脑网线接 S20P 的 LAN 口，浏览器打开 `http://192.168.5.1`
+            2. 首次登录用户名 `root`，默认无密码
+            3. 建议在 LuCI「系统 → 备份/升级」中刷入，**不要保留旧配置**
+
+            ### 构建信息
             源码：${{env.WRT_REPO}}
             分支：${{env.WRT_BRANCH}}
             提交：${{env.WRT_HASH}}
-
             配置：${{env.WRT_CONFIG}}
             平台：${{env.WRT_TARGET}}
 
             登录地址：${{env.WRT_IP}}
-            登录密码：${{env.WRT_PW}}
-
-            WIFI名称：${{env.WRT_SSID}}
-            WIFI密码：${{env.WRT_WORD}}
-
             内核版本：${{env.WRT_KVER}}
             插件列表：${{env.WRT_LIST}}
 

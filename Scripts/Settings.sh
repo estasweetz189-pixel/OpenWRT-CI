@@ -51,3 +51,17 @@ if [[ "${WRT_TARGET^^}" == *"QUALCOMMAX"* ]]; then
 		echo "qualcommax set up nowifi successfully!"
 	fi
 fi
+
+#Maofan 主题设为默认主题 + 默认中文界面
+mkdir -p ./package/base-files/files/etc/uci-defaults
+cat > ./package/base-files/files/etc/uci-defaults/99-luci-defaults <<'UCI_EOF'
+#!/bin/sh
+[ -d /www/luci-static/maofan ] && {
+	uci -q set luci.themes.Maofan='/luci-static/maofan'
+	uci -q set luci.main.mediaurlbase='/luci-static/maofan'
+}
+uci -q set luci.main.lang='zh_cn'
+uci -q commit luci
+exit 0
+UCI_EOF
+chmod +x ./package/base-files/files/etc/uci-defaults/99-luci-defaults
