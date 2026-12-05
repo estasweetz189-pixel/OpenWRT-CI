@@ -30,6 +30,9 @@ echo "CONFIG_LUCI_LANG_zh_Hans=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-theme-$WRT_THEME=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-$WRT_THEME=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
+#Maofan 附带组件（上游 v1.1.0 起拆包）
+[ -d ./package/maofan-data ] && echo "CONFIG_PACKAGE_maofan-data=y" >> ./.config
+[ -d ./package/maofan-stun ] && echo "CONFIG_PACKAGE_maofan-stun=y" >> ./.config
 
 #引入私有扩展配置
 if [ -f "$GITHUB_WORKSPACE/Config/PRIVATE.txt" ]; then

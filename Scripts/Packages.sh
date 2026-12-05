@@ -141,6 +141,5 @@ fi
 
 #Maofan 主题（第三方，编译进固件并作为默认主题）
 git clone --depth=1 --single-branch --branch main "https://github.com/huladabang/luci-theme-maofan.git" ./package/maofan-theme-src
-cp -rf ./package/maofan-theme-src/packages/luci-theme-maofan ./package/
-cp -rf ./package/maofan-theme-src/packages/luci-app-maofan ./package/
+cp -rf ./package/maofan-theme-src/packages/. ./package/
 rm -rf ./package/maofan-theme-src
